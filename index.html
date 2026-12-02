@@ -22,10 +22,21 @@
              <!-- 場面選択画面 -->
               <section id="select-screen">
                 <h2>練習したい場面を選んでください</h2>
+                <button id="scene1-button">バイト先に欠勤の連絡</button>
+                <button disabled>病院の予約 （準備中） </button>
+                <button disabled>面接の日程調整（準備中）</button>
               </section>
+              <!-- 通話画面 -->
+               <section id="call-screen">
+                <p id="call-name">店長</p> <!-- 相手の名前 -->
+                <p id="speaker-text"></p> <!-- 相手のセリフ（JSで入れる） -->
+                <input type="text" id="answer-input" placeholder="返事を入力してください。"> <!-- 自分の返事 -->
+                <button id="send-button">送信</button>
+               </section>
 
               <!-- 読み込み -->
                <script src="js/main.js"></script>
                <script src="js/title.js"></script>
+               <script src="js/call.js"></script>
         </body>
      </html>

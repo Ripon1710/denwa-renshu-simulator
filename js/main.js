@@ -10,6 +10,7 @@
 
    /* 定数定義----------------------- */
    const SCENE_TITLE ="title-screen"; //タイトル画面のid
+   const SCENE_CALL = "call-screen"; // 通話画面のid
    const SCENE_SELECT = "select-screen";
 
    /* グローバル変数----------------- */
