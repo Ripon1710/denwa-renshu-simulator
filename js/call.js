@@ -63,3 +63,10 @@ function onSendButton() {
 }
 
 document.getElementById("send-button").addEventListener("click", onSendButton); // ボタンに処理を登録
+
+// Enterキーでも送信できるようにする
+document.getElementById("answer-input").addEventListener("keydown", function(event) {
+    if (event.key == "Enter" && !event.isComposing) {
+        onSendButton(); // 送信ボタンと同じ処理
+    }
+})
