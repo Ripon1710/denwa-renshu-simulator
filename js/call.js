@@ -6,6 +6,7 @@ const SCENARIO_PATH = "data/scenario/"; // 会話データのフォルダ
 // グローバル変数
 let g_scenario = null; // 読み込んだ会話データ
 let g_lineId = 1;  // 今のセリフのid
+let g_answer = [];  // ユーザーの返事の記録
 
 // 会話データ（JSON）を読み込む
 async function loadScenario(filename) {
@@ -34,7 +35,31 @@ function showline() {
 async function startCall(filename) {
     await loadScenario(filename); // 読み込み終わるまで待つ
     g_lineId = 1; // 最初のセリフから
+    g_answer = []; // 前回の記録を消す
     changeScene(SCENE_CALL); // 通話画面へ
     showline(); // 最初のセリフを表示
 
 }
+
+// 「送信」ボタンが押された時
+function onSendButton() {
+    const input = document.getElementById("answer-input");
+    const answer = input.value; // 入力された文字
+    if (answer== "") {
+        return; // 空なら何もしない
+    }
+
+    const line = findline(g_lineId); // 今のセリフ
+    g_answer.push({id: g_lineId, answer: answer}); // 返事を記録
+    input.value = ""; // 入力欄を空にする
+
+    if (line.next === 0) {
+        console.log("通話終了", g_answer); // 確認用（後で結果画面へ）
+       return;
+    }
+
+    g_lineId = line.next; // 次のセリフへ
+    showline(); // 表示
+}
+
+document.getElementById("send-button").addEventListener("click", onSendButton); // ボタンに処理を登録
