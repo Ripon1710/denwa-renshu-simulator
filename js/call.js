@@ -55,6 +55,7 @@ function onSendButton() {
 
     if (line.next === 0) {
         console.log("通話終了", g_answer); // 確認用（後で結果画面へ）
+        changeScene(SCENE_RESULT); // 結果画面へ
        return;
     }
 
