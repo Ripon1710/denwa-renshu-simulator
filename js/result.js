@@ -13,6 +13,7 @@ function findMissingKeywords(answer, keywords) {
 
 // 点数を計算して表示する
 function showResult() {
+    document.getElementById("feedback-list").innerHTML = "";  // 前回の振り返りを消す
     let total = 0; // キーワードの合計数
     let found = 0; // 言えたキーワードの数
 
@@ -21,7 +22,31 @@ function showResult() {
         const missing = findMissingKeywords(g_answers[i].answer, line.keywords);
         total += line.keywords.length // 全部のキーワード数を足す
         found += line.keywords.length - missing.length; // 言えた数を足す
+        addFeedback(line, g_answers[i].answer, missing);  // 振り返りを表示
     }
     const score = Math.round(found / total * 100); // 100点満点に直す
     document.getElementById("score").textContent = score + "点";
+}
+
+
+// 1つのセリフの振り返りを画面に追加する
+function addFeedback(line, answer, missing) {
+  const box = document.createElement("div");  // 1セリフ分の枠を作る
+  const mark = missing.length === 0 ? "⭕" : "❌";  // 全部言えたら⭕
+
+  addText(box, mark + " 店長：" + line.speaker);
+  addText(box, "あなた：" + answer);
+  if (missing.length > 0) {
+    addText(box, "足りない言葉：" + missing.join("、"));
+    addText(box, "アドバイス：" + line.feedback);
+    addText(box, "お手本：" + line.model);
+  }
+  document.getElementById("feedback-list").appendChild(box);  // 画面に追加
+}
+
+// 枠の中に1行の文を追加する
+function addText(box, text) {
+  const p = document.createElement("p");  // <p>を作る
+  p.textContent = text;  // 文を入れる
+  box.appendChild(p);  // 枠に入れる
 }
