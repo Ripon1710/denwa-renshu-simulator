@@ -50,3 +50,18 @@ function addText(box, text) {
   p.textContent = text;  // 文を入れる
   box.appendChild(p);  // 枠に入れる
 }
+
+// 「もう一度」：同じ場面を最初から
+function onRetryButton() {
+  startCall(g_fileName);  // 覚えておいた場面でもう一度通話
+}
+
+document.getElementById("retry-button").addEventListener("click", onRetryButton);
+
+
+// 「タイトルへ」：タイトル画面に戻る
+function onBackTitleButton() {
+  changeScene(SCENE_TITLE);  // タイトル画面へ
+}
+
+document.getElementById("back-title-button").addEventListener("click", onBackTitleButton);

@@ -7,6 +7,7 @@ const SCENARIO_PATH = "data/scenario/"; // 会話データのフォルダ
 let g_scenario = null; // 読み込んだ会話データ
 let g_lineId = 1;  // 今のセリフのid
 let g_answers = [];  // ユーザーの返事の記録
+let g_fileName = "";    // 今練習している場面のファイル名
 
 // 会話データ（JSON）を読み込む
 async function loadScenario(filename) {
@@ -28,13 +29,14 @@ function findLine(id) {
 function showLine() {
     const line = findLine(g_lineId); // 今のセリフを取得
     document.getElementById("speaker-text").textContent = line.speaker;  // セリフを表示
-
+    speak(line.speaker);  // セリフを読み上げる
 }
 
 // 通話を始める
-async function startCall(filename) {
-    await loadScenario(filename); // 読み込み終わるまで待つ
+async function startCall(fileName) {
+    await loadScenario(fileName); // 読み込み終わるまで待つ
     g_lineId = 1; // 最初のセリフから
+    g_fileName = fileName;  // 場面を覚えておく（もう一度用）
     g_answers = []; // 前回の記録を消す
     changeScene(SCENE_CALL); // 通話画面へ
     showLine(); // 最初のセリフを表示
