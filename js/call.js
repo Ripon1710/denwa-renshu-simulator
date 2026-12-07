@@ -8,6 +8,7 @@ let g_scenario = null; // 読み込んだ会話データ
 let g_lineId = 1;  // 今のセリフのid
 let g_answers = [];  // ユーザーの返事の記録
 let g_fileName = "";    // 今練習している場面のファイル名
+let g_retried = false;  // 今のセリフで聞き返したかどうか
 
 // 会話データ（JSON）を読み込む
 async function loadScenario(filename) {
@@ -32,11 +33,18 @@ function showLine() {
     speak(line.speaker);  // セリフを読み上げる
 }
 
+// 聞き返しのセリフを表示して読み上げる
+function showRetry(line) {
+    document.getElementById("speaker-text").textContent = line.retry; // 聞き返しを表示
+    speak(line.retry); // 読み上げる
+}
+
 // 通話を始める
 async function startCall(fileName) {
     await loadScenario(fileName); // 読み込み終わるまで待つ
     g_lineId = 1; // 最初のセリフから
     g_fileName = fileName;  // 場面を覚えておく（もう一度用）
+    g_retried = false; // 聞き返しの状態もリセット
     g_answers = []; // 前回の記録を消す
     changeScene(SCENE_CALL); // 通話画面へ
     showLine(); // 最初のセリフを表示
@@ -52,6 +60,15 @@ function onSendButton() {
     }
 
     const line = findLine(g_lineId); // 今のセリフ
+        // キーワードが足りなくて、まだ聞き返していなければ聞き返す
+    const missing = findMissingKeywords(answer, line.keywords);
+    if (missing.length > 0 && g_retried === false && line.retry) {
+        g_retried = true;  // 聞き返し済みにする
+        input.value = "";  // 入力欄を空にする
+        showRetry(line);   // 店長が聞き返す
+        return;            // 次のセリフには進まない
+    }
+    g_retried = false; // 次のセリフのためにリセット
     g_answers.push({id: g_lineId, answer: answer}); // 返事を記録
     input.value = ""; // 入力欄を空にする
 
