@@ -2,6 +2,7 @@
 
 //定義
 const SCENARIO_PATH = "data/scenario/"; // 会話データのフォルダ
+const TIME_LIMIT = 10;   // 1つの返事の制限時間（秒）
 
 // グローバル変数
 let g_scenario = null; // 読み込んだ会話データ
@@ -9,6 +10,8 @@ let g_lineId = 1;  // 今のセリフのid
 let g_answers = [];  // ユーザーの返事の記録
 let g_fileName = "";    // 今練習している場面のファイル名
 let g_retried = false;  // 今のセリフで聞き返したかどうか
+let g_timerId  = null;   // setIntervalのID（止めるときに使う）
+let g_timeLeft = 0;      // 残り時間（秒）
 
 // 会話データ（JSON）を読み込む
 async function loadScenario(filename) {
@@ -31,12 +34,14 @@ function showLine() {
     const line = findLine(g_lineId); // 今のセリフを取得
     document.getElementById("speaker-text").textContent = line.speaker;  // セリフを表示
     speak(line.speaker);  // セリフを読み上げる
+    startTimer();         // 返事の制限時間をスタート
 }
 
 // 聞き返しのセリフを表示して読み上げる
 function showRetry(line) {
     document.getElementById("speaker-text").textContent = line.retry; // 聞き返しを表示
     speak(line.retry); // 読み上げる
+    startTimer();      // 聞き返したら時間をリセット
 }
 
 // 通話を始める
@@ -55,8 +60,8 @@ async function startCall(fileName) {
 function onSendButton() {
     const input = document.getElementById("answer-input");
     const answer = input.value; // 入力された文字
-    if (answer== "") {
-        return; // 空なら何もしない
+    if (answer === "" && g_timeLeft > 0) {
+        return; // 時間が残っているのに空なら何もしない（時間切れなら空でも進む）
     }
 
     const line = findLine(g_lineId); // 今のセリフ
@@ -74,6 +79,7 @@ function onSendButton() {
 
     if (line.next === 0) {
         console.log("通話終了", g_answers); // 確認用（後で結果画面へ）
+        stopTimer();   // 通話が終わったのでタイマーを止める
         showResult();  // 点数を計算して表示
         changeScene(SCENE_RESULT); // 結果画面へ
        return;
@@ -91,3 +97,31 @@ document.getElementById("answer-input").addEventListener("keydown", function(eve
         onSendButton(); // 送信ボタンと同じ処理
     }
 })
+
+/* タイマーを始める（1秒ごとに残り時間を減らす） */
+function startTimer() {
+    stopTimer();                       // 前のタイマーが動いていたら止める
+    g_timeLeft = TIME_LIMIT;
+    showTimer();
+    g_timerId = setInterval(function () {
+        g_timeLeft--;                  // 1秒減らす
+        showTimer();
+        if (g_timeLeft <= 0) {
+            stopTimer();               // 0秒で止める
+            onSendButton();            // 時間切れ＝何も言えなかったとして送信する
+        }
+    }, 1000);
+}
+
+/* タイマーを止める */
+function stopTimer() {
+    if (g_timerId !== null) {
+        clearInterval(g_timerId);      // タイマーを止める
+        g_timerId = null;
+    }
+}
+
+/* 残り時間を画面に表示する */
+function showTimer() {
+    document.getElementById("timer").textContent = "残り " + g_timeLeft + " 秒";
+}
