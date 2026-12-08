@@ -14,6 +14,7 @@ function findMissingKeywords(answer, keywords) {
 // 点数を計算して表示する
 function showResult() {
     document.getElementById("feedback-list").innerHTML = "";  // 前回の振り返りを消す
+    document.getElementById("hangup-message").textContent = "";  // 前回の「電話が切れました」を消す
     let total = 0; // キーワードの合計数
     let found = 0; // 言えたキーワードの数
 

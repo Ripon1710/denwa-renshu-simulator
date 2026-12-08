@@ -3,6 +3,9 @@
 //定義
 const SCENARIO_PATH = "data/scenario/"; // 会話データのフォルダ
 const TIME_LIMIT = 10;   // 1つの返事の制限時間（秒）
+const HANGUP_TEXT = "…すみません、お電話が遠いようなので、切りますね。"; // 電話を切るときのセリフ
+const SILENCE_TEXT = "もしもし？聞こえますか？"; // 黙っていたときのセリフ
+const HANGUP_WAIT = 4000; // 電話が切れてから結果画面へ行くまでの時間（ミリ秒）
 
 // グローバル変数
 let g_scenario = null; // 読み込んだ会話データ
@@ -38,9 +41,10 @@ function showLine() {
 }
 
 // 聞き返しのセリフを表示して読み上げる
-function showRetry(line) {
-    document.getElementById("speaker-text").textContent = line.retry; // 聞き返しを表示
-    speak(line.retry); // 読み上げる
+// 聞き返しのセリフを表示して読み上げる
+function showRetry(text) {
+    document.getElementById("speaker-text").textContent = text; // 聞き返しを表示
+    speak(text);       // 読み上げる
     startTimer();      // 聞き返したら時間をリセット
 }
 
@@ -51,6 +55,8 @@ async function startCall(fileName) {
     g_fileName = fileName;  // 場面を覚えておく（もう一度用）
     g_retried = false; // 聞き返しの状態もリセット
     g_answers = []; // 前回の記録を消す
+    document.getElementById("answer-input").disabled = false; // 入力できるように戻す
+    document.getElementById("send-button").disabled = false;  // 送信できるように戻す
     changeScene(SCENE_CALL); // 通話画面へ
     showLine(); // 最初のセリフを表示
 
@@ -70,12 +76,17 @@ function onSendButton() {
     if (missing.length > 0 && g_retried === false && line.retry) {
         g_retried = true;  // 聞き返し済みにする
         input.value = "";  // 入力欄を空にする
-        showRetry(line);   // 店長が聞き返す
+        showRetry(answer === "" ? SILENCE_TEXT : line.retry); // 黙っていたら「もしもし」、足りなければ聞き返す
         return;            // 次のセリフには進まない
     }
     g_retried = false; // 次のセリフのためにリセット
     g_answers.push({id: g_lineId, answer: answer}); // 返事を記録
     input.value = ""; // 入力欄を空にする
+    
+    if (answer === "") {              // 聞き返されても黙っていたら
+        hangUp();                     // 店長が電話を切る
+        return;
+    }
 
     if (line.next === 0) {
         console.log("通話終了", g_answers); // 確認用（後で結果画面へ）
@@ -124,4 +135,19 @@ function stopTimer() {
 /* 残り時間を画面に表示する */
 function showTimer() {
     document.getElementById("timer").textContent = "残り " + g_timeLeft + " 秒";
+}
+
+// 黙ったままなので店長が電話を切る
+function hangUp() {
+    stopTimer();                                                   // タイマーを止める
+    document.getElementById("speaker-text").textContent = HANGUP_TEXT; // 店長の最後のセリフ
+    document.getElementById("timer").textContent = "📵 通話が切れました"; // タイマーの場所に表示
+    document.getElementById("answer-input").disabled = true;      // もう入力できないようにする
+    document.getElementById("send-button").disabled = true;       // 送信もできないようにする
+    speak(HANGUP_TEXT);                                            // 読み上げる
+    setTimeout(function () {                                       // 少し待ってから結果画面へ
+        showResult();                                              // ここまでの点数を計算
+        document.getElementById("hangup-message").textContent = "📵 電話を切られてしまいました";
+        changeScene(SCENE_RESULT);                                 // 結果画面へ
+    }, HANGUP_WAIT);
 }
