@@ -17,11 +17,14 @@ function showResult() {
     document.getElementById("hangup-message").textContent = "";  // 前回の「電話が切れました」を消す
     let total = 0; // キーワードの合計数
     let found = 0; // 言えたキーワードの数
+        // 場面の全部のセリフのキーワード数を数える（答えていないセリフも含む）
+    for (let i = 0; i < g_scenario.lines.length; i++) {
+        total += g_scenario.lines[i].keywords.length;
+    }
 
-      for (let i = 0; i < g_answers.length; i++) {
+    for (let i = 0; i < g_answers.length; i++) {
         const line = findLine(g_answers[i].id); // その返事のセリフデータ
         const missing = findMissingKeywords(g_answers[i].answer, line.keywords);
-        total += line.keywords.length // 全部のキーワード数を足す
         found += line.keywords.length - missing.length; // 言えた数を足す
         addFeedback(line, g_answers[i].answer, missing);  // 振り返りを表示
     }
