@@ -14,11 +14,39 @@ body {
 /* 各画面をスマホの形にする */
 section {
     width: 360px;                       /* スマホくらいの幅 */
-    min-height: 640px;                  /* スマホくらいの高さ */
+    height: 640px;                      /* スマホの高さに固定 */
+    overflow-y: auto;                   /* 中身が長い時は画面の中でスクロール */
     padding: 32px 24px;                 /* 内側の余白 */
     box-sizing: border-box;             /* 余白を幅に含める */
     background: #ffffff;
     border-radius: 32px;                /* 角を丸く */
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); /* 影で浮いて見せる */
     text-align: center;
+}
+
+
+/* ボタン共通 */
+button {
+    display: block;                     /* 1行に1つ並べる */
+    width: 100%;                        /* 横いっぱい */
+    margin: 12px 0;                     /* ボタンの上下の間隔 */
+    padding: 14px;                      /* 押しやすい大きさ */
+    font-size: 16px;
+    font-family: inherit;               /* bodyと同じフォント */
+    color: #ffffff;
+    background: #2f80ed;                /* メインの青 */
+    border: none;
+    border-radius: 999px;               /* 丸いボタン */
+    cursor: pointer;                    /* マウスを指の形に */
+}
+
+/* マウスを乗せた時 */
+button:hover {
+    background: #1c64c8;                /* 少し濃い青 */
+}
+
+/* 押せないボタン（準備中・通話が切れた後） */
+button:disabled {
+    background: #c4cad3;                /* グレー */
+    cursor: not-allowed;                /* 禁止マーク */
 }
