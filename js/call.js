@@ -36,16 +36,15 @@ function findLine(id) {
 function showLine() {
     const line = findLine(g_lineId); // 今のセリフを取得
     document.getElementById("speaker-text").textContent = line.speaker;  // セリフを表示
-    speak(line.speaker);  // セリフを読み上げる
-    startTimer();         // 返事の制限時間をスタート
+    stopTimer();                      // 店長が話している間はタイマーを止める
+    speak(line.speaker, startTimer);  // 読み終わったら返事の制限時間をスタート
 }
 
 // 聞き返しのセリフを表示して読み上げる
-// 聞き返しのセリフを表示して読み上げる
 function showRetry(text) {
     document.getElementById("speaker-text").textContent = text; // 聞き返しを表示
-    speak(text);       // 読み上げる
-    startTimer();      // 聞き返したら時間をリセット
+    stopTimer();              // 店長が話している間はタイマーを止める
+    speak(text, startTimer);  // 読み終わったら時間をリセットしてスタート
 }
 
 // 通話を始める
