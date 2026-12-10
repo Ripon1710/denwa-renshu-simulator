@@ -50,3 +50,36 @@ button:disabled {
     background: #c4cad3;                /* グレー */
     cursor: not-allowed;                /* 禁止マーク */
 }
+
+
+/* 通話画面（電話中の黒い画面） */
+#call-screen {
+    background: #1f2933;                /* 濃いグレー */
+    color: #ffffff;                     /* 文字は白 */
+}
+
+/* 相手の名前 */
+#call-name {
+    margin-top: 24px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* 名前の上に丸いアイコンを付ける */
+#call-name::before {
+    content: "👤";                      /* アイコンの絵文字 */
+    display: block;                     /* 名前と別の行にする */
+    width: 96px;
+    height: 96px;
+    line-height: 96px;                  /* 絵文字を縦の真ん中に */
+    margin: 0 auto 12px;                /* 横の真ん中に置く */
+    font-size: 48px;
+    background: #3e4c59;
+    border-radius: 50%;                 /* 正方形を丸にする */
+}
+
+/* 残り時間 */
+#timer {
+    color: #9aa5b1;                     /* 少し薄い色で目立ちすぎないように */
+    font-size: 14px;
+}

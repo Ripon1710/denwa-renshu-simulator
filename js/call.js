@@ -6,6 +6,7 @@ const TIME_LIMIT = 10;   // 1つの返事の制限時間（秒）
 const HANGUP_TEXT = "…すみません、お電話が遠いようなので、切りますね。"; // 電話を切るときのセリフ
 const SILENCE_TEXT = "もしもし？聞こえますか？"; // 黙っていたときのセリフ
 const HANGUP_WAIT = 4000; // 電話が切れてから結果画面へ行くまでの時間（ミリ秒）
+const SPEAKING_TEXT = "🔊 店長が話しています…"; // 店長が話している間に表示する
 
 // グローバル変数
 let g_scenario = null; // 読み込んだ会話データ
@@ -37,6 +38,7 @@ function showLine() {
     const line = findLine(g_lineId); // 今のセリフを取得
     document.getElementById("speaker-text").textContent = line.speaker;  // セリフを表示
     stopTimer();                      // 店長が話している間はタイマーを止める
+    document.getElementById("timer").textContent = SPEAKING_TEXT; // 話している間の表示
     speak(line.speaker, startTimer);  // 読み終わったら返事の制限時間をスタート
 }
 
@@ -44,6 +46,7 @@ function showLine() {
 function showRetry(text) {
     document.getElementById("speaker-text").textContent = text; // 聞き返しを表示
     stopTimer();              // 店長が話している間はタイマーを止める
+    document.getElementById("timer").textContent = SPEAKING_TEXT; // 話している間の表示
     speak(text, startTimer);  // 読み終わったら時間をリセットしてスタート
 }
 
