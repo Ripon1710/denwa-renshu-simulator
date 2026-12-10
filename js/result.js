@@ -39,7 +39,7 @@ function addFeedback(line, answer, missing) {
   const mark = missing.length === 0 ? "⭕" : "❌";  // 全部言えたら⭕
 
   addText(box, mark + " 店長：" + line.speaker);
-  addText(box, "あなた：" + answer);
+  addText(box, "あなた：" + (answer === "" ? "（何も言えませんでした）" : answer)); // 黙っていた時の表示
   if (missing.length > 0) {
     addText(box, "足りない言葉：" + missing.join("、"));
     addText(box, "アドバイス：" + line.feedback);
