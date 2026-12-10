@@ -1,0 +1,24 @@
+/* 電話練習シミュレーターのデザイン */
+
+/* ページ全体 */
+body {
+    margin: 0;                          /* ブラウザの余白を消す */
+    min-height: 100vh;                  /* 画面の高さいっぱい */
+    background: #e8ecf1;                /* 外側の背景（薄いグレー） */
+    font-family: "Hiragino Sans", "Meiryo", sans-serif; /* 読みやすい日本語フォント */
+    display: flex;
+    justify-content: center;            /* 横の真ん中 */
+    align-items: center;                /* 縦の真ん中 */
+}
+
+/* 各画面をスマホの形にする */
+section {
+    width: 360px;                       /* スマホくらいの幅 */
+    min-height: 640px;                  /* スマホくらいの高さ */
+    padding: 32px 24px;                 /* 内側の余白 */
+    box-sizing: border-box;             /* 余白を幅に含める */
+    background: #ffffff;
+    border-radius: 32px;                /* 角を丸く */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); /* 影で浮いて見せる */
+    text-align: center;
+}
