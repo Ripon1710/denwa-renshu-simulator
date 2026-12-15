@@ -168,3 +168,31 @@ button:disabled {
     margin-bottom: 160px;               /* ボタンを画面の下の方に置く */
     color: #616e7c;                     /* 少し薄い色 */
 }
+
+/* 場面選択画面の見出し */
+#select-screen h2 {
+    margin: 48px 0 32px;
+    font-size: 20px;
+}
+
+/* 場面ボタン（カードのような見た目） */
+#select-screen button {
+    padding: 20px;
+    color: #1f2933;
+    background: #ffffff;
+    border: 2px solid #e4e7eb; /* 薄いグレーの枠 */
+    border-radius: 16px;  /* 丸すぎないカード */
+    text-align: left; /* カードなので左そろえ */
+}
+
+/* マウスを乗せた時は青い枠 */
+#select-screen button:hover {
+    background: #ffffff;
+    border-color: #2f80ed;
+}
+
+/* 準備中の場面 */
+#select-screen button:disabled {
+    color: #9aa5b1;
+    background: #e4e7eb;
+}
