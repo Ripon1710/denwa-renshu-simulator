@@ -146,3 +146,25 @@ button:disabled {
 #feedback-list p {
     margin: 4px 0;
 }
+
+
+/* タイトル画面 */
+#title-screen h1 {
+    margin-top: 120px;                  /* 上に余白をとって真ん中あたりに */
+    font-size: 28px;
+    color: #1f2933;
+}
+
+/* タイトルの上に電話のアイコンを付ける */
+#title-screen h1::before {
+    content: "📞";
+    display: block;                     /* タイトルと別の行にする */
+    margin-bottom: 16px;
+    font-size: 64px;
+}
+
+/* キャッチコピー */
+#title-screen p {
+    margin-bottom: 160px;               /* ボタンを画面の下の方に置く */
+    color: #616e7c;                     /* 少し薄い色 */
+}
