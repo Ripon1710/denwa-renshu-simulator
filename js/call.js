@@ -16,6 +16,7 @@ let g_fileName = "";    // 今練習している場面のファイル名
 let g_retried = false;  // 今のセリフで聞き返したかどうか
 let g_timerId  = null;   // setIntervalのID（止めるときに使う）
 let g_timeLeft = 0;      // 残り時間（秒）
+let g_retryCount = 0;  // 店長に聞き返された回数
 
 // 会話データ（JSON）を読み込む
 async function loadScenario(filename) {
@@ -57,6 +58,7 @@ async function startCall(fileName) {
     g_fileName = fileName;  // 場面を覚えておく（もう一度用）
     g_retried = false; // 聞き返しの状態もリセット
     g_answers = []; // 前回の記録を消す
+    g_retryCount = 0; // 聞き返しの回数もリセット
     document.getElementById("answer-input").disabled = false; // 入力できるように戻す
     document.getElementById("send-button").disabled = false;  // 送信できるように戻す
     changeScene(SCENE_CALL); // 通話画面へ
@@ -77,6 +79,7 @@ function onSendButton() {
     const missing = findMissingKeywords(answer, line.keywords);
     if (missing.length > 0 && g_retried === false && line.retry) {
         g_retried = true;  // 聞き返し済みにする
+        g_retryCount++;   // 聞き返された回数を1増やす
         input.value = "";  // 入力欄を空にする
         showRetry(answer === "" ? SILENCE_TEXT : line.retry); // 黙っていたら「もしもし」、足りなければ聞き返す
         return;            // 次のセリフには進まない
@@ -93,6 +96,7 @@ function onSendButton() {
     if (line.next === 0) {
         console.log("通話終了", g_answers); // 確認用（後で結果画面へ）
         stopTimer();   // 通話が終わったのでタイマーを止める
+        stopSpeaking(); // 店長の読み上げも止める（後でタイマーが動かないように）
         showResult();  // 点数を計算して表示
         changeScene(SCENE_RESULT); // 結果画面へ
        return;
