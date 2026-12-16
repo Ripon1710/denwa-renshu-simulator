@@ -115,6 +115,18 @@ document.getElementById("answer-input").addEventListener("keydown", function(eve
     }
 })
 
+// 「🎤 話す」ボタン：声を聞いて入力欄に入れる
+function onMicButton() {
+    const input = document.getElementById("answer-input");
+    input.placeholder = "🎤 聞いています…";  // 聞いている間の表示
+    listen(function (text) {
+        input.value = text;  // 聞き取った文字を入力欄に入れる
+        input.placeholder = "返事を入力してください。";  // 表示を元に戻す
+    }); 
+}
+
+document.getElementById("mic-button").addEventListener("click", onMicButton); // ボタンに処理を登録
+
 /* タイマーを始める（1秒ごとに残り時間を減らす） */
 function startTimer() {
     stopTimer();                       // 前のタイマーが動いていたら止める
