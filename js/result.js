@@ -30,6 +30,7 @@ function showResult() {
     }
     const score = Math.round(found / total * 100); // 100点満点に直す
     document.getElementById("score").textContent = score + "点";
+    document.getElementById("retry-count").textContent = "店長に聞き返された回数：" + g_retryCount + "回";  // 聞き返しの回数を表示
 }
 
 
