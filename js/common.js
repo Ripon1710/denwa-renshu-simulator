@@ -23,3 +23,25 @@ function stopSpeaking() {
     }
     speechSynthesis.cancel(); // 読み上げを止める
 }
+
+// 声を聞いて文字にする（日本語）
+function listen(onResult) {
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;  // Chromeは名前にwebkitが付く
+    if(!Recognition) {
+        console.log("このブラウザは音声認識に対応していません");  // Chrome以外のとき
+        return false;   // 使えなかったことを伝える
+    }
+    const recognition = new Recognition(); // 音声認識を作る
+    recognition.lang = "ja-JP"; // 日本語で聞く
+    recognition.interimResults = false;  // 話し終わって確定した文だけ受け取る
+    recognition.onresult = function (event) {
+        const text = event.results[0][0].transcript; // 聞き取った文字
+        onResult(text);  // 呼んだ側に文字を渡す
+    };
+      recognition.onerror = function (event) {
+        console.log("音声認識エラー：", event.error); // うまく聞き取れなかった理由
+    };
+    recognition.start();  // 聞き始める
+      
+    return true;  // 使えたことを伝える
+}
